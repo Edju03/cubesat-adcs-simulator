@@ -1,4 +1,4 @@
-% PID Controller with EKF State Estimation
+% PID + EKF simulation
 clear; clc; close all;
 
 addpath('src/estimation');
@@ -114,7 +114,7 @@ figure('Position', [100 100 800 600]);
 
 subplot(3,1,1);
 semilogy(t, error_hist, 'b', 'LineWidth', 1.5);
-hold on; yline(1, 'r--'); yline(0.1, 'g--');
+hold on; yline(0.1, 'r--');
 grid on; xlabel('Time (s)'); ylabel('Error (deg)');
 title('Pointing Error'); ylim([1e-3 10]);
 
@@ -126,7 +126,7 @@ legend('p','q','r'); title('Angular Rates');
 subplot(3,1,3);
 plot(t, torque_hist'*1000, 'LineWidth', 1.5);
 hold on; yline(2, 'r--'); yline(-2, 'r--');
-grid on; xlabel('Time (s)'); ylabel('Torque (mN-m)');
+grid on; xlabel('Time (s)'); ylabel('Torque (mN\cdotm)');
 legend('u_x','u_y','u_z','Limit'); title('Control Torques');
 
 sgtitle('PID + EKF');
